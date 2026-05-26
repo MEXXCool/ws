@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&amp;family=JetBrains+Mono:wght@700&amp;family=Be+Vietnam+Pro:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #0F0F0F;
+            color: #e5e2e1;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow-x: hidden;
+        }
+        .carbon-pattern {
+            background-image: radial-gradient(#1A1A1A 0.5px, transparent 0.5px);
+            background-size: 8px 8px;
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(178, 34, 34, 0.4);
+        }
+        .text-glow-gold {
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#5d5c5c",
+                        "inverse-primary": "#b52424",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "secondary-fixed-dim": "#e9c349",
+                        "primary-fixed": "#ffdad6",
+                        "on-tertiary": "#313030",
+                        "error-container": "#93000a",
+                        "primary": "#ffb4ac",
+                        "inverse-surface": "#e5e2e1",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed": "#241a00",
+                        "primary-container": "#b22222",
+                        "on-secondary": "#3c2f00",
+                        "on-primary-fixed": "#410003",
+                        "inverse-on-surface": "#313030",
+                        "secondary-fixed": "#ffe088",
+                        "surface-container-high": "#2a2a2a",
+                        "on-tertiary-fixed": "#1c1b1b",
+                        "on-error": "#690005",
+                        "surface-dim": "#131313",
+                        "secondary-container": "#af8d11",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface": "#131313",
+                        "on-primary-container": "#ffc8c2",
+                        "outline": "#aa8986",
+                        "surface-tint": "#ffb4ac",
+                        "surface-container": "#201f1f",
+                        "on-background": "#e5e2e1",
+                        "surface-container-highest": "#353534",
+                        "on-tertiary-container": "#d7d5d4",
+                        "error": "#ffb4ab",
+                        "on-primary": "#690007",
+                        "surface-container-low": "#1c1b1b",
+                        "outline-variant": "#5a403e",
+                        "secondary": "#e9c349",
+                        "primary-fixed-dim": "#ffb4ac",
+                        "on-primary-fixed-variant": "#92030f",
+                        "surface-variant": "#353534",
+                        "on-secondary-container": "#342800",
+                        "surface-bright": "#3a3939",
+                        "background": "#131313",
+                        "on-surface-variant": "#e2beba",
+                        "tertiary": "#c8c6c5",
+                        "on-secondary-fixed-variant": "#574500",
+                        "tertiary-fixed": "#e5e2e1",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "margin-mobile": "16px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Chivo"],
+                        "display-lg": ["Chivo"],
+                        "label-caps": ["JetBrains Mono"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "headline-lg": ["Chivo"],
+                        "body-lg": ["Be Vietnam Pro"],
+                        "price-display": ["Chivo"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                        "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "price-display": ["28px", {"lineHeight": "1", "fontWeight": "900"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest text-on-surface">
+<!-- Top Navigation Bar -->
+<header class="bg-surface w-full top-0 sticky flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 z-50 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h1 class="font-display-lg text-headline-md md:text-display-lg text-primary tracking-tighter uppercase">GAIPHAYAK</h1>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-primary cursor-pointer hidden md:block">search</span>
+<div class="hidden md:flex gap-8 font-label-caps text-on-surface-variant">
+<a class="text-primary hover:text-secondary transition-colors duration-200" href="#">หน้าหลัก</a>
+<a class="hover:text-secondary transition-colors duration-200" href="#">ตลาด</a>
+<a class="hover:text-secondary transition-colors duration-200" href="#">เกี่ยวกับเรา</a>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer">shopping_cart</span>
+</div>
+</header>
+<main class="min-h-screen pb-24">
+<!-- Hero Section -->
+<section class="relative w-full h-[618px] md:h-[751px] overflow-hidden flex items-center">
+<div class="absolute inset-0 z-0">
+<img alt="Thai Gamefowl" class="w-full h-full object-cover grayscale-[0.3] brightness-50" data-alt="A majestic and powerful Thai fighting cock standing proudly in a traditional training pit. The bird's feathers are a deep metallic mahogany and gold, glowing under sharp dramatic studio lighting. The background is a dark charcoal texture with subtle smoke effects, creating a high-stakes and elite atmosphere. The composition is cinematic, focusing on the bird's sharp beak and intense eyes, echoing a premium and aggressive brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgnr5DD2GT_QPDtUbocBk_Qzb6lHzzWT9IahfW5S4V_IdjzCHTStQ5sG72NYNTlQX43eJV6SSqLZUTrL1jWxy2uEV02bsm9ELl1_9fxkix_cO9k9qDs56locEhaJ9UOSYywhBWcOmplgFk0Mpu8YGflXltjp_Y6coJfMfbrZqBTyWk40E_x7unakyHdvgut_GWRWUObMSZQABOACbFbyGGnJDn1AVf2mYU3yMkVuTKDIF5TLXOmS-SA2WXzPBbqsAy7gWjW-JLvNU"/>
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+</div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop max-w-4xl">
+<div class="inline-block px-3 py-1 bg-primary-container text-on-primary-container font-label-caps text-xs mb-6 rounded-sm glow-red">
+                    APEX GALLUS FARM
+                </div>
+<h2 class="font-display-lg text-[40px] md:text-[72px] text-on-surface leading-tight mb-4 tracking-tighter">
+                    BEST BREED IN <br/>
+<span class="text-primary text-glow-gold">THAILAND</span>
+</h2>
+<p class="font-body-lg text-on-surface-variant mb-8 max-w-lg">
+                    สุดยอดสายพันธุ์พม่าและป่าก๋อยระดับแชมป์ คัดสรรจากพ่อพันธุ์แม่พันธุ์เกรดพรีเมียม เพื่อชัยชนะในสนามชนไก่ระดับประเทศ
+                </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary-container text-on-primary-container font-headline-md px-10 py-4 rounded-lg flex items-center justify-center gap-2 glow-red hover:scale-105 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">storefront</span>
+                        เข้าสู่ตลาด
+                    </button>
+<button class="border-2 border-on-surface text-on-surface font-headline-md px-10 py-4 rounded-lg flex items-center justify-center gap-2 hover:bg-on-surface hover:text-surface transition-all">
+<span class="material-symbols-outlined">info</span>
+                        ข้อมูลฟาร์ม
+                    </button>
+</div>
+</div>
+</section>
+<!-- Quick Stats / Bento Light -->
+<section class="px-margin-mobile md:px-margin-desktop -mt-12 relative z-20 grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-surface-container-high border border-outline-variant p-6 rounded-xl carbon-pattern">
+<p class="font-label-caps text-secondary">CHAMPION TITLES</p>
+<p class="font-display-lg text-primary text-3xl">42+</p>
+</div>
+<div class="bg-surface-container-high border border-outline-variant p-6 rounded-xl carbon-pattern">
+<p class="font-label-caps text-secondary">TOTAL BIRDS</p>
+<p class="font-display-lg text-primary text-3xl">150+</p>
+</div>
+<div class="bg-surface-container-high border border-outline-variant p-6 rounded-xl carbon-pattern">
+<p class="font-label-caps text-secondary">EXPERT BREEDERS</p>
+<p class="font-display-lg text-primary text-3xl">12</p>
+</div>
+<div class="bg-surface-container-high border border-outline-variant p-6 rounded-xl carbon-pattern">
+<p class="font-label-caps text-secondary">NATIONWIDE DELIVERY</p>
+<p class="font-display-lg text-primary text-3xl">FAST</p>
+</div>
+</section>
+<!-- Featured Section -->
+<section class="mt-24 px-margin-mobile md:px-margin-desktop">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-4">
+<div>
+<h3 class="font-headline-lg text-on-surface mb-2">ไก่ชนคัดเกรดพรีเมียม</h3>
+<p class="font-body-md text-on-surface-variant">คัดสรรสายพันธุ์ที่แกร่งที่สุด พร้อมส่งต่อความสำเร็จให้คุณ</p>
+</div>
+<a class="text-secondary font-label-caps flex items-center gap-2 border-b border-secondary hover:text-primary hover:border-primary transition-all" href="#">
+                    ดูทั้งหมด <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Card 1 -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden border border-outline-variant hover:border-primary transition-all duration-300">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-secondary text-on-secondary font-label-caps px-3 py-1 rounded-full text-[10px] tracking-widest shadow-lg">CHAMPION</span>
+</div>
+<div class="h-[400px] overflow-hidden">
+<img alt="Champion Breed" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A close-up high-resolution shot of a champion gamefowl with striking red and gold feathers. The bird is posed in a dramatic stance in a professional breeder's setting, with a shallow depth of field focusing on its powerful musculature and sharp features. The lighting is high-contrast, highlighting the metallic sheen of the plumage against a dark, moody background, emphasizing its elite status and physical perfection." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1Fy5Z3vaTtoUvr_EhOIjzOketbRvJrkO1Q3MfcVuco6P2xSSmZ2DgnmnyeDrQApMMwzpRFAEbj30GKzCbWXfNXT6WIQBRY9Aa-sfB-2vKMt44g4XGMSheRFDOeKLuzB2WWy5OYeXpVQhrhKkdYB2JBMsSqsWNusqMLwv5UvlIXtRuFdy0QEFrkL3WiUB4Y3ylkU8ZWsQrfoYbKBCfXV7zPzvX991f79NRe0hDEkl6AolW_WbfSOhuYMThZfgNHqnWnNHEWZGazwc"/>
+</div>
+<div class="p-6 bg-gradient-to-t from-surface-container-lowest to-transparent absolute bottom-0 w-full">
+<div class="flex justify-between items-end">
+<div>
+<h4 class="font-headline-md text-on-surface">พยัคฆ์คำราม</h4>
+<p class="font-label-caps text-secondary-fixed-dim text-xs mt-1 italic">เชิงพม่า / 2.8 กก.</p>
+</div>
+<p class="font-price-display text-primary text-2xl">฿35,000</p>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden border border-outline-variant hover:border-primary transition-all duration-300">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-primary-container text-on-primary-container font-label-caps px-3 py-1 rounded-full text-[10px] tracking-widest shadow-lg">NEW ARRIVAL</span>
+</div>
+<div class="h-[400px] overflow-hidden">
+<img alt="New Arrival Bird" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A portrait of a young and agile Thai gamefowl with jet black and iridescent purple feathers. The bird is standing on a textured dark wooden surface, illuminated by a side-light that accentuates its aerodynamic physique. The mood is intense and promising, capturing the raw potential of a future champion. The overall aesthetic is dark and sophisticated, consistent with the high-end marketplace theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvI2Bc7eAckVbeHL_nd7wBYCqtUW6qKihYvyvAQFFHbR0n8JmLKG5jQGt5AZRzT20V-AP4FGrWQTwLF3Bg2-iORsHa6xYsHscF8rH8bkNoqpeXHwEqshU48XGT0OtbHV9wTn9M2wp42N0WAWUuQ5DOlQz94vgXQhQgtwcpeG_0RWTIZgaO6Ko9wIkbldb1yp4Aj6RRlWWvUlSofOwr7k2R93y2PqXMdusYjghyUrtVLS6zjr5e9nJyGFsk9wKSbaLDuuJSg_5M1wQ"/>
+</div>
+<div class="p-6 bg-gradient-to-t from-surface-container-lowest to-transparent absolute bottom-0 w-full">
+<div class="flex justify-between items-end">
+<div>
+<h4 class="font-headline-md text-on-surface">มัจจุราชดำ</h4>
+<p class="font-label-caps text-secondary-fixed-dim text-xs mt-1 italic">เชิงป่าก๋อย / 2.9 กก.</p>
+</div>
+<p class="font-price-display text-primary text-2xl">฿28,000</p>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group relative bg-surface-container rounded-xl overflow-hidden border border-outline-variant hover:border-primary transition-all duration-300">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-tertiary-container text-on-tertiary-container font-label-caps px-3 py-1 rounded-full text-[10px] tracking-widest shadow-lg">TOP SELLER</span>
+</div>
+<div class="h-[400px] overflow-hidden">
+<img alt="Top Seller Bird" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A wide shot of an impressive gamefowl with vibrant orange and copper feathers, exhibiting a confident and aggressive posture. The bird is in a professional outdoor training arena with a dark sand floor, under late afternoon sun that creates long, dramatic shadows. The image emphasizes the bird's strength and readiness for action, presented with a high-end photography style that highlights every detail of its plumage." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsN2dN_YnR8CP5iFNWk7RVmMuIVzxVclbqbgKnEUXTvlFSCWgOCebEuFXfuy3SVT0r6hKRdaDuH8FNOgJGIJ-B_w8FTo2QSdCFTuluEzBFQ36t5M6WptbCwc_8tsb4PW54pWvESVDSukusROZQinBQF38vU9kyN1eTyu0tzZavrb6F63s3XXWKVbC0Kyjo440xJ1WsWYQsydLZQSMPFPcKzWKbZOxtd7pNvn7QGjdGoAF95xXoVMROqJFvuWwusJsHuArTnbB1T0s"/>
+</div>
+<div class="p-6 bg-gradient-to-t from-surface-container-lowest to-transparent absolute bottom-0 w-full">
+<div class="flex justify-between items-end">
+<div>
+<h4 class="font-headline-md text-on-surface">ขุนศึกสยาม</h4>
+<p class="font-label-caps text-secondary-fixed-dim text-xs mt-1 italic">เชิงไทย / 3.0 กก.</p>
+</div>
+<p class="font-price-display text-primary text-2xl">฿42,000</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Promotion Banner -->
+<section class="mt-24 px-margin-mobile md:px-margin-desktop">
+<div class="bg-primary-container rounded-2xl p-8 md:p-16 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="absolute top-0 right-0 w-1/2 h-full carbon-pattern opacity-10"></div>
+<div class="relative z-10 text-center md:text-left">
+<h3 class="font-display-lg text-on-primary-container text-4xl mb-4">โปรโมชั่นประจำเดือน</h3>
+<p class="font-body-lg text-on-primary-container opacity-90 max-w-md">ซื้อคู่พ่อพันธุ์-แม่พันธุ์ รับส่วนลดทันที 15% พร้อมใบรับรองสายพันธุ์และคู่มือการเลี้ยงระดับพรีเมียม</p>
+<div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+<button class="bg-on-primary-container text-primary-container font-headline-md px-8 py-3 rounded-lg hover:bg-white transition-colors">รับสิทธิ์เลย</button>
+<button class="border border-on-primary-container text-on-primary-container font-headline-md px-8 py-3 rounded-lg hover:bg-on-primary-container/10 transition-colors">ดูรายละเอียด</button>
+</div>
+</div>
+<div class="relative z-10 hidden lg:block">
+<span class="material-symbols-outlined text-[160px] text-on-primary-container/20">workspace_premium</span>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="mt-24 px-margin-mobile md:px-margin-desktop mb-24">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<div>
+<h3 class="font-headline-lg text-on-surface mb-6">ปรึกษาผู้เชี่ยวชาญ</h3>
+<p class="font-body-md text-on-surface-variant mb-8">เราพร้อมให้คำแนะนำเรื่องการเลือกสายพันธุ์ การเพาะเลี้ยง และการดูแลรักษาเบื้องต้น เพื่อให้ได้ไก่ชนที่มีคุณภาพที่สุด</p>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary">call</span>
+</div>
+<div>
+<p class="font-label-caps text-secondary text-[10px]">CALL US</p>
+<p class="font-body-md text-on-surface">081-XXX-XXXX</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-full flex items-center justify-center border border-outline-variant">
+<span class="material-symbols-outlined text-primary">chat</span>
+</div>
+<div>
+<p class="font-label-caps text-secondary text-[10px]">LINE ID</p>
+<p class="font-body-md text-on-surface">@apexgallus</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container p-8 rounded-2xl border border-outline-variant">
+<h4 class="font-headline-md mb-6">ส่งข้อความถึงเรา</h4>
+<form class="space-y-6">
+<div>
+<label class="block font-label-caps text-secondary text-[10px] mb-2 uppercase">ชื่อผู้ติดต่อ</label>
+<input class="w-full bg-surface-dim border-0 border-b border-primary-container text-on-surface focus:ring-0 focus:border-primary transition-all p-3" placeholder="ระบุชื่อของคุณ" type="text"/>
+</div>
+<div>
+<label class="block font-label-caps text-secondary text-[10px] mb-2 uppercase">เบอร์โทรศัพท์</label>
+<input class="w-full bg-surface-dim border-0 border-b border-primary-container text-on-surface focus:ring-0 focus:border-primary transition-all p-3" placeholder="ระบุเบอร์โทรศัพท์" type="tel"/>
+</div>
+<div>
+<label class="block font-label-caps text-secondary text-[10px] mb-2 uppercase">เรื่องที่สนใจ</label>
+<select class="w-full bg-surface-dim border-0 border-b border-primary-container text-on-surface focus:ring-0 focus:border-primary transition-all p-3">
+<option>สนใจสั่งซื้อไก่ชน</option>
+<option>ปรึกษาเรื่องสายพันธุ์</option>
+<option>สอบถามการจัดส่ง</option>
+</select>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container font-headline-md py-4 rounded-lg glow-red hover:brightness-110 transition-all">ส่งข้อมูล</button>
+</form>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center h-16 px-4 pb-safe bg-surface-container-high border-t border-outline-variant z-50 shadow-lg">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 Active: scale-95 transition-transform duration-150" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-caps text-[10px] mt-0.5">หน้าหลัก</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-tertiary-container transition-colors rounded-xl px-2" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-caps text-[10px] mt-0.5">ตลาด</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-tertiary-container transition-colors rounded-xl px-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] mt-0.5">บัญชี</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-tertiary-container transition-colors rounded-xl px-2" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-caps text-[10px] mt-0.5">ติดต่อ</span>
+</a>
+</nav>
+<!-- Floating Action Button -->
+<button class="fixed bottom-20 md:bottom-8 right-8 w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-2xl z-40 hover:scale-110 transition-transform active:scale-95">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+<script>
+        // Simple scroll interaction for Header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-surface/95', 'backdrop-blur-md');
+                header.classList.remove('bg-surface');
+            } else {
+                header.classList.remove('bg-surface/95', 'backdrop-blur-md');
+                header.classList.add('bg-surface');
+            }
+        });
+    </script>
+</body></html>

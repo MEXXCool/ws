@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&amp;family=JetBrains+Mono:wght@700&amp;family=Be+Vietnam+Pro:wght@400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#5d5c5c",
+                    "inverse-primary": "#b52424",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "secondary-fixed-dim": "#e9c349",
+                    "primary-fixed": "#ffdad6",
+                    "on-tertiary": "#313030",
+                    "error-container": "#93000a",
+                    "primary": "#ffb4ac",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary-fixed": "#241a00",
+                    "primary-container": "#b22222",
+                    "on-secondary": "#3c2f00",
+                    "on-primary-fixed": "#410003",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed": "#ffe088",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "on-error": "#690005",
+                    "surface-dim": "#131313",
+                    "secondary-container": "#af8d11",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface": "#131313",
+                    "on-primary-container": "#ffc8c2",
+                    "outline": "#aa8986",
+                    "surface-tint": "#ffb4ac",
+                    "surface-container": "#201f1f",
+                    "on-background": "#e5e2e1",
+                    "surface-container-highest": "#353534",
+                    "on-tertiary-container": "#d7d5d4",
+                    "error": "#ffb4ab",
+                    "on-primary": "#690007",
+                    "surface-container-low": "#1c1b1b",
+                    "outline-variant": "#5a403e",
+                    "secondary": "#e9c349",
+                    "primary-fixed-dim": "#ffb4ac",
+                    "on-primary-fixed-variant": "#92030f",
+                    "surface-variant": "#353534",
+                    "on-secondary-container": "#342800",
+                    "surface-bright": "#3a3939",
+                    "background": "#131313",
+                    "on-surface-variant": "#e2beba",
+                    "tertiary": "#c8c6c5",
+                    "on-secondary-fixed-variant": "#574500",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Chivo"],
+                    "display-lg": ["Chivo"],
+                    "label-caps": ["JetBrains Mono"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Chivo"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "price-display": ["Chivo"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "price-display": ["28px", {"lineHeight": "1", "fontWeight": "900"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .carbon-texture {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 4px 4px;
+        }
+        .glow-red {
+            box-shadow: 0 0 15px rgba(178, 34, 34, 0.4);
+        }
+        .glow-gold {
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+        }
+        .text-glow-gold {
+            text-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+        body {
+            background-color: #0F0F0F;
+            color: #e5e2e1;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-container-lowest overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky bg-surface flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 z-50 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary cursor-pointer">menu</span>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tighter">GAIPHAYAK</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 uppercase" href="#">หน้าหลัก</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors duration-200 uppercase" href="#">ตลาด</a>
+<a class="font-label-caps text-label-caps text-primary transition-colors duration-200 uppercase" href="#">ติดต่อเรา</a>
+</nav>
+<span class="material-symbols-outlined text-primary cursor-pointer">search</span>
+</div>
+</header>
+<main class="min-h-screen pb-24">
+<!-- Hero Section: Farm Story -->
+<section class="relative w-full h-[530px] md:h-[707px] flex items-end overflow-hidden">
+<img alt="Apex Gallus Farm Landscape" class="absolute inset-0 w-full h-full object-cover grayscale-[0.3] contrast-125" data-alt="A cinematic low-angle shot of a sprawling, high-end Thai gamefowl farm at dusk. The architecture features modern, dark metallic structures with carbon fiber accents amidst lush tropical greenery. The atmosphere is intense and prestigious, lit by warm golden hour sunlight and sharp red neon perimeter lights. The overall aesthetic is dark, moody, and extremely premium, emphasizing elite breeding grounds." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXN8PQ5jpievCVRGYRUOx9Kvvt8SLI4CKl4w7FIyCitMhORWFUwDVX54brn8_ii7zOOxgvQvk54JYxNXWDEKV5KPSnuWyBsFDlIOEq2E65gpfA41SQH94WRtP2JsArtKl7feTQzCXAnpWfnWGU_I_zpMPwh8OAz2LzGcbIPGkbjyV8B7gQyVaAzvL_iTh8ExOeDviP3Nl0PRI52nWiQ3v6pWq4lLORc_6i3Tt9OKnH7D2xfXHbXPY6ijmHuVlTEtVXd7UEeI5cW-k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/40 to-transparent"></div>
+<div class="relative z-10 px-margin-mobile md:px-margin-desktop pb-12 max-w-4xl">
+<span class="font-label-caps text-label-caps text-secondary uppercase tracking-[0.2em] mb-4 block">The Legacy of Apex Gallus</span>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-6 uppercase leading-none">ตำนานแห่งสายพันธุ์<br/><span class="text-primary">ยอดนักสู้ชั้นสูง</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl leading-relaxed">
+                    Apex Gallus ไม่ใช่แค่ฟาร์มไก่ชน แต่คือสถาบันวิจัยและคัดสรรสายพันธุ์ทางพันธุกรรมที่ยอดเยี่ยมที่สุด เรามุ่งเน้นความแข็งแกร่ง ความเฉลียวฉลาด และจิตวิญญาณนักสู้ที่ไม่มีวันยอมแพ้ เพื่อสร้างผลงานศิลปะที่มีชีวิตให้กับเหล่านักสะสมระดับแนวหน้าของเอเชีย
+                </p>
+</div>
+</section>
+<!-- Bento Grid: Story & Stats -->
+<section class="px-margin-mobile md:px-margin-desktop py-16 grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Large Story Card -->
+<div class="md:col-span-8 bg-surface-container border border-outline-variant p-8 md:p-12 rounded-none carbon-texture">
+<h3 class="font-headline-lg text-headline-lg text-secondary mb-8 uppercase border-l-4 border-primary pl-6">จุดเริ่มต้นและความเป็นเลิศ</h3>
+<div class="space-y-6 font-body-md text-body-md text-on-surface-variant">
+<p>ก่อตั้งขึ้นในปี 2010 ด้วยปณิธานที่จะยกระดับไก่ชนไทยสู่มาตรฐานระดับสากล Apex Gallus เริ่มต้นจากการคัดสรรสายพันธุ์พม่าและป่าก๋อยที่มีโครงสร้างกระดูกและจิตใจที่แข็งแกร่งที่สุดในประเทศ</p>
+<p>เราลงทุนในเทคโนโลยีการดูแลสุขภาพและโภชนาการที่ดีที่สุด เพื่อให้มั่นใจว่าไก่ทุกตัวที่ออกจากฟาร์มของเราคือ "Masterpiece" ที่พร้อมสำหรับการพิสูจน์ตัวเองในสนามระดับแชมป์เปียน</p>
+</div>
+</div>
+<!-- Stats/Metric Cards -->
+<div class="md:col-span-4 grid grid-cols-1 gap-gutter">
+<div class="bg-primary-container p-8 border border-primary/20 flex flex-col justify-center items-center text-center glow-red">
+<span class="font-display-lg text-display-lg text-on-primary-container">12+</span>
+<span class="font-label-caps text-label-caps text-on-primary-container opacity-80 uppercase">ปีแห่งการพัฒนาสายพันธุ์</span>
+</div>
+<div class="bg-surface-container-high p-8 border border-secondary/20 flex flex-col justify-center items-center text-center">
+<span class="font-display-lg text-display-lg text-secondary text-glow-gold">450+</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">ถ้วยรางวัลเกียรติยศ</span>
+</div>
+</div>
+</section>
+<!-- Trophy Wall / Awards Section -->
+<section class="py-20 bg-surface">
+<div class="px-margin-mobile md:px-margin-desktop mb-12 flex justify-between items-end">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface uppercase">ผนังแห่งเกียรติยศ</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 italic text-secondary">"The Proof of Dominance"</p>
+</div>
+<span class="material-symbols-outlined text-secondary text-4xl hidden md:block">military_tech</span>
+</div>
+<div class="px-margin-mobile md:px-margin-desktop grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Award Card 1 -->
+<div class="group relative bg-surface-container-low border-b-2 border-outline-variant hover:border-secondary transition-all duration-300 p-6">
+<div class="text-secondary font-display-lg opacity-10 absolute top-2 right-4 group-hover:opacity-30 transition-opacity">01</div>
+<h4 class="font-headline-md text-headline-md text-secondary mb-2">Grand Champion 2023</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">สนามชนไก่เทิดไท - รุ่นน้ำหนักมหาชน</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">stars</span>
+<span class="font-label-caps text-label-caps text-primary">ยอดเยี่ยมแห่งปี</span>
+</div>
+</div>
+<!-- Award Card 2 -->
+<div class="group relative bg-surface-container-low border-b-2 border-outline-variant hover:border-secondary transition-all duration-300 p-6">
+<div class="text-secondary font-display-lg opacity-10 absolute top-2 right-4 group-hover:opacity-30 transition-opacity">02</div>
+<h4 class="font-headline-md text-headline-md text-secondary mb-2">Best Hybrid Breeder</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Asian Gallus Expo - Excellence in Breeding</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">stars</span>
+<span class="font-label-caps text-label-caps text-primary">นวัตกรรมสายพันธุ์</span>
+</div>
+</div>
+<!-- Award Card 3 -->
+<div class="group relative bg-surface-container-low border-b-2 border-outline-variant hover:border-secondary transition-all duration-300 p-6">
+<div class="text-secondary font-display-lg opacity-10 absolute top-2 right-4 group-hover:opacity-30 transition-opacity">03</div>
+<h4 class="font-headline-md text-headline-md text-secondary mb-2">Elite Fighter Series</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">แชมป์สเตเดียมระดับภูมิภาคตะวันออก</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">stars</span>
+<span class="font-label-caps text-label-caps text-primary">ชัยชนะต่อเนื่อง</span>
+</div>
+</div>
+<!-- Award Card 4 -->
+<div class="group relative bg-surface-container-low border-b-2 border-outline-variant hover:border-secondary transition-all duration-300 p-6">
+<div class="text-secondary font-display-lg opacity-10 absolute top-2 right-4 group-hover:opacity-30 transition-opacity">04</div>
+<h4 class="font-headline-md text-headline-md text-secondary mb-2">Hall of Fame</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">การคัดเลือกโดยสมาคมผู้เลี้ยงไก่ชน</p>
+<div class="mt-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">stars</span>
+<span class="font-label-caps text-label-caps text-primary">เกียรติยศสูงสุด</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Location & Gallery -->
+<section class="px-margin-mobile md:px-margin-desktop py-20 bg-surface-container-lowest">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+<div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface uppercase mb-8">บรรยากาศฟาร์ม</h3>
+<div class="grid grid-cols-2 gap-4">
+<img alt="Farm Training Area" class="aspect-square object-cover grayscale hover:grayscale-0 transition-all duration-500 border border-outline-variant" data-alt="A detailed shot of a high-tech training ring at Apex Gallus farm. The ring features dark polished floors and industrial aesthetic fencing. The lighting is sharp, casting long dramatic shadows across the clean, minimalist training space. The color palette is dominated by charcoal grays, deep blacks, and tactical red accents, creating an atmosphere of professional athletic intensity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYYR_hD1id0SRiorTPsSqUWK1auv381fO4JfiIkxcickPwVSxzkhkER5_oVYnWOe-skL4igJILcfRViVT1T8zdDyDY1M999-9dEFOF8m4RTAMzRBPNd0CQZN-tGkYfiMwgDwXfZCPR534tLL4RC04fnh4IwAWqRSQ3HrvIWvgYmlTezu7-qRCNThk85c8D3mIFWNVbptpvpKo1MzSfTAUlNKdM8lL6AxU4sU92xGFiw766grVKtctDh5LXbh4n_oEEXsZHa1i6u2M"/>
+<img alt="Lush Breeding Grounds" class="aspect-square object-cover grayscale hover:grayscale-0 transition-all duration-500 border border-outline-variant" data-alt="A wide-angle landscape of the lush, highly secured breeding grounds of Apex Gallus. Beautiful tropical palm trees and meticulously maintained green lawns surround modern, architectural aviary structures built with dark metal and glass. The scene is bathed in a moody, pre-storm overcast light, emphasizing the resilience and prestige of the facility. High-contrast dark tones define the visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKaouNtIbC26Zb9dhFPxZDO_3NLVHGkLiJH-Uj2Zlgc4W0UuTiwrTYpabX_TUHwMRtzKdvs9rSDSEzp6NZ_Kne1I_-_GRjRjic95-Y-y-Ymvze_NmAkW9cHzB7eJ98oGfS82LYwqIPKgOKxWx5ywYZ_GvumwU_79OSoNXyrzv_mEwOceZn3HfoEkfctevhw7kgaTx_lmmFMH75Rf35MiLuTmUgg1cmCO18ceTBY9FnwbIBgeITYBr7YB2aJ7JrRC1Mb4a_XZDzOQk"/>
+</div>
+</div>
+<!-- Map & Location Details -->
+<div class="bg-surface-container p-8 border border-outline-variant relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-5">
+<span class="material-symbols-outlined text-[120px]">location_on</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-secondary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">map</span> ที่ตั้งและการเดินทาง
+                    </h3>
+<div class="space-y-4 font-body-md text-on-surface mb-8">
+<p class="font-bold">สำนักงานใหญ่ Apex Gallus</p>
+<p class="text-on-surface-variant">123 หมู่ 4 ตำบลคลองห้า อำเภอคลองหลวง<br/>จังหวัดปทุมธานี 12120</p>
+<p class="text-on-surface-variant">เปิดให้บริการ: จันทร์ - เสาร์ (08:00 - 17:00 น.)</p>
+</div>
+<div class="w-full h-[300px] bg-surface-container-highest border border-outline-variant flex items-center justify-center relative overflow-hidden group">
+<!-- Simulated Map UI -->
+<div class="absolute inset-0 grayscale contrast-150 opacity-60">
+<img class="w-full h-full object-cover" data-alt="A stylized, high-contrast dark mode satellite map view of the Pathum Thani region in Thailand. The map features deep charcoal landmasses and glowing red road networks. A prominent golden marker pinpoints the location of Apex Gallus farm. The overall design is minimalist and tactical, fitting the elite brand identity." data-location="Pathum Thani, Thailand" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5TUmiJZaPeD0Mmf6sPd674HdqX1Ro70KV8kDS0UrJmLRiV0OCHdUSNlBIl1R6BCY7Xhstw8HJhqJv9Mr-heBn9hi5QRa60jbc6c2HZEdaNryERhSaGMZuoBEtZeRJGFFV8hBDXS9ojcOsGIfcpvKsx9BNnZw707MwYHbW_wqo-ec8oROVbSC8KqzlFS7VKkHbJvgX7Dv5Q14Z4dG7uWo-kYg__L4te5EHLGz6C7RGEqySgJ2bKuLJbjxmHXywCyj3-9FWoaGjtPU"/>
+</div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center glow-red animate-pulse">
+<span class="material-symbols-outlined text-on-primary">location_on</span>
+</div>
+<button class="mt-4 bg-surface px-6 py-2 border border-secondary text-secondary font-label-caps text-label-caps hover:bg-secondary hover:text-on-secondary transition-all">เปิดใน Google Maps</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-20 grid grid-cols-1 lg:grid-cols-12 gap-gutter border-t border-outline-variant">
+<!-- Contact Info -->
+<div class="lg:col-span-5 space-y-12">
+<div>
+<h3 class="font-display-lg text-display-lg text-on-surface uppercase mb-4">ติดต่อเรา</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">เพื่อการปรึกษาเรื่องสายพันธุ์และการสั่งจองล่วงหน้า ติดตามข่าวสารได้ผ่านช่องทางหลักของเรา</p>
+</div>
+<div class="space-y-6">
+<a class="flex items-center gap-6 group" href="tel:0812345678">
+<div class="w-14 h-14 bg-surface-container-high flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">call</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">Phone Number</span>
+<span class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors">081-234-5678</span>
+</div>
+</a>
+<a class="flex items-center gap-6 group" href="#">
+<div class="w-14 h-14 bg-surface-container-high flex items-center justify-center group-hover:bg-[#06C755] transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white">chat_bubble</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">Line Official</span>
+<span class="font-headline-md text-headline-md text-on-surface group-hover:text-[#06C755] transition-colors">@apexgallus</span>
+</div>
+</a>
+<a class="flex items-center gap-6 group" href="#">
+<div class="w-14 h-14 bg-surface-container-high flex items-center justify-center group-hover:bg-[#1877F2] transition-colors">
+<span class="material-symbols-outlined text-primary group-hover:text-white">social_leaderboard</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps text-on-surface-variant block uppercase">Facebook Page</span>
+<span class="font-headline-md text-headline-md text-on-surface group-hover:text-[#1877F2] transition-colors">Apex Gallus Farm</span>
+</div>
+</a>
+</div>
+</div>
+<!-- Contact Form -->
+<div class="lg:col-span-7 bg-surface-container p-8 md:p-12 border border-outline-variant carbon-texture">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">ชื่อ-นามสกุล</label>
+<input class="w-full bg-surface border-0 border-b border-outline focus:ring-0 focus:border-primary transition-all text-on-surface p-2" placeholder="กรอกชื่อของคุณ" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">เบอร์โทรศัพท์</label>
+<input class="w-full bg-surface border-0 border-b border-outline focus:ring-0 focus:border-primary transition-all text-on-surface p-2" placeholder="08x-xxx-xxxx" type="tel"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">ความสนใจ / สายพันธุ์ที่ต้องการ</label>
+<select class="w-full bg-surface border-0 border-b border-outline focus:ring-0 focus:border-primary transition-all text-on-surface p-2 appearance-none">
+<option>สอบถามข้อมูลทั่วไป</option>
+<option>สนใจสายพันธุ์พม่า</option>
+<option>สนใจสายพันธุ์ป่าก๋อย</option>
+<option>นัดหมายเข้าเยี่ยมชมฟาร์ม</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase">ข้อความถึงเรา</label>
+<textarea class="w-full bg-surface border-0 border-b border-outline focus:ring-0 focus:border-primary transition-all text-on-surface p-2" placeholder="ระบุรายละเอียดที่ต้องการสอบถาม..." rows="4"></textarea>
+</div>
+<button class="w-full md:w-auto bg-primary-container text-on-primary-container font-headline-md px-12 py-4 glow-red hover:bg-inverse-primary transition-all transform active:scale-95 uppercase tracking-wider" type="submit">ส่งข้อมูลเพื่อติดต่อกลับ</button>
+</form>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 w-full flex justify-around items-center h-16 px-4 pb-safe bg-surface-container-high border-t border-outline-variant z-50">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-caps text-[10px] uppercase">หน้าหลัก</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary">
+<span class="material-symbols-outlined">storefront</span>
+<span class="font-label-caps text-[10px] uppercase">ตลาด</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 glow-red">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-label-caps text-[10px] uppercase">ติดต่อ</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-secondary">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-[10px] uppercase">บัญชี</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interaction for form focus effects
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                input.parentElement.querySelector('label').classList.add('text-primary');
+            });
+            input.addEventListener('blur', () => {
+                input.parentElement.querySelector('label').classList.remove('text-primary');
+            });
+        });
+    </script>
+</body></html>

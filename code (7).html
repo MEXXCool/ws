@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@700;800;900&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;family=JetBrains+Mono:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-container": "#5d5c5c",
+                    "inverse-primary": "#b52424",
+                    "on-tertiary-fixed-variant": "#474746",
+                    "secondary-fixed-dim": "#e9c349",
+                    "primary-fixed": "#ffdad6",
+                    "on-tertiary": "#313030",
+                    "error-container": "#93000a",
+                    "primary": "#ffb4ac",
+                    "inverse-surface": "#e5e2e1",
+                    "tertiary-fixed-dim": "#c8c6c5",
+                    "on-surface": "#e5e2e1",
+                    "on-secondary-fixed": "#241a00",
+                    "primary-container": "#b22222",
+                    "on-secondary": "#3c2f00",
+                    "on-primary-fixed": "#410003",
+                    "inverse-on-surface": "#313030",
+                    "secondary-fixed": "#ffe088",
+                    "surface-container-high": "#2a2a2a",
+                    "on-tertiary-fixed": "#1c1b1b",
+                    "on-error": "#690005",
+                    "surface-dim": "#131313",
+                    "secondary-container": "#af8d11",
+                    "surface-container-lowest": "#0e0e0e",
+                    "surface": "#131313",
+                    "on-primary-container": "#ffc8c2",
+                    "outline": "#aa8986",
+                    "surface-tint": "#ffb4ac",
+                    "surface-container": "#201f1f",
+                    "on-background": "#e5e2e1",
+                    "surface-container-highest": "#353534",
+                    "on-tertiary-container": "#d7d5d4",
+                    "error": "#ffb4ab",
+                    "on-primary": "#690007",
+                    "surface-container-low": "#1c1b1b",
+                    "outline-variant": "#5a403e",
+                    "secondary": "#e9c349",
+                    "primary-fixed-dim": "#ffb4ac",
+                    "on-primary-fixed-variant": "#92030f",
+                    "surface-bright": "#3a3939",
+                    "background": "#131313",
+                    "on-surface-variant": "#e2beba",
+                    "tertiary": "#c8c6c5",
+                    "on-secondary-fixed-variant": "#574500",
+                    "tertiary-fixed": "#e5e2e1",
+                    "on-error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "8px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "container-max": "1280px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Chivo"],
+                    "display-lg": ["Chivo"],
+                    "label-caps": ["JetBrains Mono"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "headline-lg": ["Chivo"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "price-display": ["Chivo"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}],
+                    "label-caps": ["12px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "price-display": ["28px", {"lineHeight": "1", "fontWeight": "900"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .carbon-overlay {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.02) 1px, transparent 0);
+            background-size: 8px 8px;
+        }
+        .blood-glow {
+            box-shadow: 0 0 15px rgba(178, 34, 34, 0.4);
+        }
+        .gold-border-hover:hover {
+            border-color: #D4AF37;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0F0F0F; }
+        ::-webkit-scrollbar-thumb { background: #b22222; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+<!-- Top Navigation Shell -->
+<nav class="bg-surface w-full top-0 sticky flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 z-50 border-b border-outline-variant">
+<div class="flex items-center gap-4">
+<button class="text-primary transition-colors duration-200 hover:text-secondary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-display-lg text-display-lg text-primary tracking-tighter">GAIPHAYAK</h1>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-secondary cursor-pointer transition-colors duration-200">search</span>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop py-8 mb-24">
+<!-- Breadcrumb & Back -->
+<div class="flex items-center gap-2 mb-8 text-on-surface-variant font-label-caps uppercase tracking-widest text-[10px]">
+<a class="hover:text-primary" href="#">MARKETPLACE</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<a class="hover:text-primary" href="#">พม่าม้าล่อ</a>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary">รหัส GP-779</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Gallery Section (Left/Top) -->
+<div class="lg:col-span-7 space-y-4">
+<div class="relative group aspect-[4/3] rounded-xl overflow-hidden bg-surface-container-high border border-outline-variant">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A magnificent and powerful Thai gamefowl cock stands proudly in a professional studio setting. The bird has deep crimson and iridescent black feathers with a sharp, intelligent gaze. The background is a dark, moody charcoal grey with dramatic rim lighting that highlights the bird's muscular physique and fierce profile. The lighting is high-contrast and elite, evoking a sense of prestige and biological excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzEDgwKhf80LaVIX4dD_HmV4Ob-7yiSC4UZyFKw-gUMdvs8Vk4qgV2WEaPH2QIa-F-Uf1lBcf4w4BuGPdEWq_k00jkhrmM42p7ZBsUb7PzruTKl7muuTLRsVld57GxiLs0pc2Upuonq8sy5INfErs0ROEcgBYtjKPKw09SuDmoi6pD7FFmFZ1jOGO6LRtTRa_LGe9VE6MexVKGaNjS2GtDe0GvRjqp4ztSp5QmCwz5dsIBCHNAa9jTmneGRr-8RpH1Q-1tuZ7SQLA"/>
+<div class="absolute top-4 left-4">
+<span class="bg-primary-container text-on-primary-container px-3 py-1 rounded font-label-caps text-xs blood-glow">สินค้าพร้อมส่ง</span>
+</div>
+<div class="absolute bottom-4 right-4 flex gap-2">
+<button class="bg-black/60 backdrop-blur-md p-2 rounded-full border border-white/10 text-white hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined">zoom_in</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="aspect-square rounded-lg overflow-hidden border border-outline-variant bg-surface-container cursor-pointer hover:border-primary transition-all">
+<img class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" data-alt="Close-up high-resolution detail of the gamefowl's head and eye, showcasing sharp features and vibrant red comb. The lighting is intense and focused, capturing the high-stakes, aggressive personality of the bird. The style is dark and tactile, consistent with the GAIPHAYAK elite brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYyGTHcsKT5DEJHtD02WDj97D8o4CB0-hvVWZaTwjospyTesu5IQGpokb7e9n0jL0iihAco3Wb7JdlBVwJmt4SJxq2GCuyMmT_7E13AwnKq2-xQaz8-vMPnPAwpf4H6_0q05yEGK1t_HsBV93qCMcEXYOlEB6kb7SdO_WvUJFu-smYJrw0NfK2W__UyCAmuTEsFxhwCmbdPv74aP6ngUh5wXMVSvV4apyDfbSvJ-5vhmoFKmf5eD_-dfkYuvWkdjAXP5K4rkLgK0k"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-outline-variant bg-surface-container cursor-pointer hover:border-primary transition-all relative">
+<img class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" data-alt="Detailed shot of the gamefowl's strong legs and sharp spurs, emphasizing durability and fighting prowess. The setting is dark and professional, using tonal depth and charcoal surfaces to create a premium gallery feel. High contrast lighting accentuates the metallic textures of the scales." src="https://lh3.googleusercontent.com/aida-public/AB6AXuClrvg-87PMpuEzNwgmfwegZ0pnbuGvlLpfyh0X_VSHwKOv0YYhAjygOnAh6GSlcep_flJ4XEK-NhO_zi5Jl-0N0WChtpcMN6LrEOMh3ZhMXFV7NhVvz3vRZdcRqnMkfXrPz5P0Qn3dpSA5In0hiUTocu6bWwYVCEUKNf9LYfeSdPVcj2T9oSsChyS2Amd749GJBNgsNap7kpnbEF7_X8AAFntgG_sl801ybWf3XPgfcL3fvlxJG8JPAOflRtahkXRIMjMVs4YP9sU"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40">
+<span class="material-symbols-outlined text-white text-3xl">play_circle</span>
+</div>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-outline-variant bg-surface-container cursor-pointer hover:border-primary transition-all">
+<img class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity" data-alt="Profile shot of the gamefowl from a distance, showing its balanced proportions and athletic stance. The mood is authoritative and elite, with a dark grey background featuring a subtle carbon fiber pattern overlay. The bird's feathers shimmer with high-contrast highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABgvLiOATRxA_L8Gwrqdcuub_eUPRfvv5qNnpWTY9q9k9_8ee6mKX9VcE0ylXundqX_kKUq3-Z8MYOS-N01x2Eorts_CUSBjV5EhuFcy8XuT82DjxEiD6qUZbVFQI82Gxj-kjZe2YfNhBKdhJOLhDGM5FVKCgaA0ljCkIgaC6RTe8107h69QEuQQ3tgqRSSIkoUGqa8QhBvmqg0cAB0d42PvAwY0vkieV3FC8JO5Rf9jWe3bMApVsq351zA8ZuvpnTz-42mJbjj3Q"/>
+</div>
+<div class="aspect-square rounded-lg overflow-hidden border border-outline-variant bg-surface-container cursor-pointer hover:border-primary transition-all flex items-center justify-center">
+<span class="font-label-caps text-on-surface-variant text-xs">+5 รูปภาพ</span>
+</div>
+</div>
+</div>
+<!-- Details Section (Right) -->
+<div class="lg:col-span-5 space-y-8">
+<div class="space-y-2">
+<div class="flex justify-between items-start">
+<h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight">เจ้าพายุแดง (GP-779)</h2>
+<span class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">share</span>
+</div>
+<p class="font-label-caps text-secondary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">verified</span>
+                        สายเลือดแชมป์สนามมหาลาภ
+                    </p>
+</div>
+<div class="bg-surface-container rounded-xl p-6 border border-outline-variant carbon-overlay">
+<div class="flex items-baseline gap-2 mb-6">
+<span class="font-price-display text-price-display text-primary">35,000</span>
+<span class="font-headline-md text-headline-md text-primary">THB</span>
+</div>
+<div class="space-y-4">
+<h3 class="font-label-caps text-on-surface-variant border-b border-outline-variant pb-2">ข้อมูลจำเพาะ (SPECIFICATIONS)</h3>
+<div class="grid grid-cols-2 gap-y-4 text-sm">
+<div class="space-y-1">
+<p class="text-on-surface-variant font-label-caps text-[10px]">สายพันธุ์ (BREED)</p>
+<p class="font-body-lg text-on-surface font-semibold">พม่ารำวง / ม้าล่อ</p>
+</div>
+<div class="space-y-1">
+<p class="text-on-surface-variant font-label-caps text-[10px]">เชิงชน (STYLE)</p>
+<p class="font-body-lg text-secondary font-semibold">แข้งหน้าจัด / วิ่งหันตบ</p>
+</div>
+<div class="space-y-1">
+<p class="text-on-surface-variant font-label-caps text-[10px]">น้ำหนัก (WEIGHT)</p>
+<p class="font-body-lg text-on-surface font-semibold">2.8 กก.</p>
+</div>
+<div class="space-y-1">
+<p class="text-on-surface-variant font-label-caps text-[10px]">อายุ (AGE)</p>
+<p class="font-body-lg text-on-surface font-semibold">14 เดือน</p>
+</div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="font-label-caps text-on-surface-variant">ประวัติสายเลือด (BLOODLINE HISTORY)</h3>
+<div class="overflow-hidden rounded-xl border border-outline-variant">
+<table class="w-full text-left text-sm border-collapse">
+<thead>
+<tr class="bg-surface-container-highest border-b border-outline-variant">
+<th class="p-3 font-label-caps">ตำแหน่ง (LINE)</th>
+<th class="p-3 font-label-caps">ชื่อสาย (NAME)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-surface-container">
+<td class="p-3 text-on-surface-variant border-b border-outline-variant">พ่อ (Sire)</td>
+<td class="p-3 font-semibold text-secondary border-b border-outline-variant italic">เจ้าพายุ (แชมป์ 3 สนาม)</td>
+</tr>
+<tr class="bg-surface-dim">
+<td class="p-3 text-on-surface-variant border-b border-outline-variant">แม่ (Dam)</td>
+<td class="p-3 font-semibold text-on-surface border-b border-outline-variant">แม่แดงสายมังกรทอง</td>
+</tr>
+<tr class="bg-surface-container">
+<td class="p-3 text-on-surface-variant">ปู่ (Grandsire)</td>
+<td class="p-3 font-semibold text-secondary italic">เจ้าพิทักษ์ (ตำนานแข้งทอง)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Video Section -->
+<section class="mt-16 space-y-6">
+<div class="flex items-center gap-4">
+<div class="h-1 w-12 bg-primary"></div>
+<h3 class="font-headline-md text-headline-md uppercase tracking-wide">คลิปการซ้อมชน (PRACTICE VIDEO)</h3>
+</div>
+<div class="relative aspect-video rounded-2xl overflow-hidden bg-black border border-outline-variant group">
+<img class="w-full h-full object-cover opacity-50 grayscale hover:grayscale-0 transition-all duration-500" data-alt="A wide cinematic shot of a gamefowl training arena at dawn. The lighting is low and atmospheric, with golden dust particles dancing in the light. The arena is surrounded by dark, metallic surfaces and professional training equipment, reflecting the high-stakes investment nature of the GAIPHAYAK marketplace. A single powerful bird is the focal point, poised in an athletic stance." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJjThvxF7-_97vjvYJI0ccpLucNW173OkSTDYDa1rMTmMv43-mLWxH8rdbgy1qhzyf2FIYHHPB7Nk9pKVgw7XXw01mxMg1KJVm0RMBonk4sfLu1Ax4wv82WfCcBgHPTgqHwGageMp8tqWhq-5H37rHmCem5OX7-hLY0YMIaI1Dn_AXgchmZvMsQLhHLIzag8j-NiEZzFeiQsgH3YMQq6fDp5keaT_8nau7bHk8M3HW8MvT38Bpa4spCyzcJ8-BU2y9il2U9j_NzTQ"/>
+<div class="absolute inset-0 flex flex-col items-center justify-center cursor-pointer">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center blood-glow group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-white text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<p class="mt-4 font-label-caps text-on-primary-container bg-primary-container/80 px-4 py-1 rounded-full backdrop-blur-sm">กดเพื่อชมคลิปตัวอย่าง</p>
+</div>
+</div>
+</section>
+<!-- Detailed Description -->
+<section class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-12 border-t border-outline-variant pt-12">
+<div class="space-y-4">
+<h4 class="font-label-caps text-primary">คำอธิบายเพิ่มเติม (DESCRIPTION)</h4>
+<p class="text-on-surface-variant leading-relaxed">
+                    เจ้าพายุแดง เป็นไก่พม่าม้าล่อที่มีความฉลาดสูงมาก สไตล์การชกคือการวิ่งหันตบแข้งหน้าจัดจ้าน แม่นตา แข็งแรงมาก ผ่านการคัดสรรมาอย่างดีจากฟาร์มหลัก GAIPHAYAK เหมาะสำหรับนำไปเป็นพ่อพันธุ์เกรดพรีเมียม หรือนำไปปั้นเข้าสนามใหญ่
+                </p>
+</div>
+<div class="space-y-4">
+<h4 class="font-label-caps text-primary">การรับประกัน (GUARANTEE)</h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-secondary">verified_user</span>
+<span>รับประกันสุขภาพ 7 วันหลังจากได้รับไก่</span>
+</li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-secondary">local_shipping</span>
+<span>จัดส่งทั่วประเทศด้วยรถขนส่งไก่ชนมืออาชีพ</span>
+</li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-secondary">workspace_premium</span>
+<span>ใบประวัติสายเลือดฉบับจริงจากฟาร์ม</span>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<!-- Sticky Footer CTA -->
+<footer class="fixed bottom-0 left-0 right-0 z-[60] bg-surface-container-high/90 backdrop-blur-xl border-t border-outline-variant p-4 md:px-margin-desktop">
+<div class="max-w-container-max mx-auto flex gap-4">
+<button class="flex-1 flex items-center justify-center gap-3 bg-white text-black font-headline-md py-4 rounded-xl border-2 border-transparent hover:bg-transparent hover:text-white hover:border-white transition-all duration-300">
+<span class="material-symbols-outlined">phone_in_talk</span>
+<span class="hidden md:inline">โทรสอบถาม</span>
+<span class="md:hidden">โทรเลย</span>
+</button>
+<button class="flex-1 flex items-center justify-center gap-3 bg-primary-container text-on-primary-container font-headline-md py-4 rounded-xl border-2 border-transparent hover:bg-transparent hover:text-primary hover:border-primary-container blood-glow transition-all duration-300 gold-border-hover">
+<span class="material-symbols-outlined">chat</span>
+<span>ติดต่อทาง LINE</span>
+</button>
+</div>
+</footer>
+<!-- Script for subtle atmosphere -->
+<script>
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.createElement('div');
+            glow.className = 'fixed pointer-events-none z-[-1] w-64 h-64 bg-primary-container/5 rounded-full blur-[100px] transition-all duration-500';
+            glow.style.left = e.clientX - 128 + 'px';
+            glow.style.top = e.clientY - 128 + 'px';
+            
+            // Limit creation to prevent performance issues
+            if (document.querySelectorAll('.fixed.pointer-events-none').length < 1) {
+                document.body.appendChild(glow);
+                setTimeout(() => glow.remove(), 1000);
+            }
+        });
+    </script>
+</body></html>
